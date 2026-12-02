@@ -140,9 +140,9 @@ export default function PlayerProfiles() {
 
 function FamilySlider({ images }) {
   const [slideIndex, setSlideIndex] = useState(0);
+  const activeSlide = images.length ? slideIndex % images.length : 0;
 
   useEffect(() => {
-    setSlideIndex((current) => current < images.length ? current : 0);
     if (images.length < 2) return undefined;
     const timer = window.setInterval(() => {
       if (document.visibilityState === "visible") setSlideIndex((current) => (current + 1) % images.length);
@@ -151,7 +151,7 @@ function FamilySlider({ images }) {
   }, [images]);
 
   return <section aria-label="Family announcements" className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-purple-100">
-    <div className="relative aspect-[16/7] min-h-36 overflow-hidden bg-purple-50 sm:min-h-56">{images.map((slide, index) => <img key={slide.id} src={assetUrl(slide.imageUrl)} alt={`Family announcement ${index + 1}`} className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out ${index === slideIndex ? "opacity-100" : "opacity-0"}`}/>)}</div>
-    {images.length > 1 && <div className="flex justify-center gap-2 py-3">{images.map((slide, index) => <button key={slide.id} type="button" aria-label={`Show announcement ${index + 1}`} onClick={() => setSlideIndex(index)} className={`h-2 rounded-full transition-all ${index === slideIndex ? "w-7 bg-purple-600" : "w-2 bg-purple-200 hover:bg-purple-300"}`}/>)}</div>}
+    <div className="relative aspect-[16/7] min-h-36 overflow-hidden bg-purple-50 sm:min-h-56">{images.map((slide, index) => <img key={slide.id} src={assetUrl(slide.imageUrl)} alt={`Family announcement ${index + 1}`} className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out ${index === activeSlide ? "opacity-100" : "opacity-0"}`}/>)}</div>
+    {images.length > 1 && <div className="flex justify-center gap-2 py-3">{images.map((slide, index) => <button key={slide.id} type="button" aria-label={`Show announcement ${index + 1}`} onClick={() => setSlideIndex(index)} className={`h-2 rounded-full transition-all ${index === activeSlide ? "w-7 bg-purple-600" : "w-2 bg-purple-200 hover:bg-purple-300"}`}/>)}</div>}
   </section>;
 }

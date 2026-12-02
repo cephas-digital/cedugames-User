@@ -28,18 +28,6 @@ const ago = (value) => {
   if (minutes < 1440) return `${Math.floor(minutes / 60)}h ago`;
   return date(value);
 };
-const criteriaLabel = {
-  levels_completed: "levels completed",
-  attempts_completed: "game attempts",
-  perfect_scores: "perfect scores",
-  total_xp: "total XP",
-};
-const tierColor = {
-  bronze: "bg-amber-100 text-amber-800",
-  silver: "bg-slate-200 text-slate-700",
-  gold: "bg-yellow-100 text-yellow-800",
-  platinum: "bg-violet-100 text-violet-700",
-};
 function ActionIcon({ name, size = 18 }) {
   const paths = {
     pencil: <><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></>,
