@@ -88,7 +88,10 @@ export async function apiRequest(path, options = {}) {
     }
     return data;
   } catch (error) {
-    if (timedOut) throw new Error("The server took too long to respond. Please try again.");
+    if (timedOut) {
+      window.dispatchEvent(new Event("cedugames:server-timeout"));
+      throw new Error("The server took too long to respond. Please try again.");
+    }
     if (isNetworkFailure(error)) throw new Error(OFFLINE_MESSAGE);
     throw error;
   } finally {

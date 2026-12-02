@@ -522,9 +522,10 @@ function Completion({ result, nextLevelId, onNext, onRetry, onHome, onShop }) {
                 key={item.questionId}
                 className={`rounded-2xl border p-4 ${item.isCorrect ? "border-emerald-200 bg-emerald-50" : "border-red-200 bg-red-50"}`}
               >
-                <p className="font-bold">
-                  {index + 1}. {item.questionText}
-                </p>
+                <div className="flex items-start gap-1 font-bold">
+                  <span className="shrink-0">{index + 1}.</span>
+                  <div className="rich-content min-w-0" dangerouslySetInnerHTML={{ __html: item.questionText || "Question" }} />
+                </div>
                 <p
                   className={`mt-1 text-sm font-bold ${item.isCorrect ? "text-emerald-700" : "text-red-700"}`}
                 >

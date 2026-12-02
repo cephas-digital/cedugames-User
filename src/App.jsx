@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { isSignedIn } from "./services/api";
 import { BrandLoader } from "./components/Brand";
@@ -35,6 +35,22 @@ const DailyReward = lazy(() => import("./pages/games/dailyReward"));
 const NotFound = lazy(() => import("./pages/notFound"));
 const PrivacyPolicy = lazy(() => import("./pages/privacy-policy"));
 const AccountDeletion = lazy(() => import("./pages/account-deletion"));
+function ServerTimeoutNotice() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const showNotice = () => setVisible(true);
+    window.addEventListener("cedugames:server-timeout", showNotice);
+    return () => window.removeEventListener("cedugames:server-timeout", showNotice);
+  }, []);
+  if (!visible) return null;
+  return (
+    <div role="alert" className="fixed inset-x-4 bottom-4 z-[100] mx-auto flex max-w-xl items-center justify-between gap-4 rounded-2xl border border-amber-200 bg-white p-4 shadow-2xl">
+      <p className="text-sm font-semibold text-slate-700">The server took too long to respond. Please refresh and try again.</p>
+      <button type="button" onClick={() => window.location.reload()} className="shrink-0 rounded-xl bg-purple-600 px-4 py-2 font-black text-white hover:bg-purple-700">Refresh</button>
+    </div>
+  );
+}
+
 function App() {
   return (
     <BrowserRouter>
@@ -139,6 +155,7 @@ function App() {
         </Routes>
       </Suspense>
       <PromotionalQuestionGate />
+      <ServerTimeoutNotice />
     </BrowserRouter>
   );
 }

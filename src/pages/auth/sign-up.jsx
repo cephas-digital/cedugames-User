@@ -19,7 +19,10 @@ const Signup = () => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   useEffect(() => { apiRequest("/referrals/status").then((result) => setReferralsEnabled(Boolean(result.isEnabled))).catch(() => setReferralsEnabled(false)); }, []);
-  const update = (event) => setForm({ ...form, [event.target.name]: event.target.value });
+  const update = (event) => {
+    setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
+    if (event.target.name === "email") setError("");
+  };
   const passwordsMismatch = form.confirmPassword.length > 0 && form.password !== form.confirmPassword;
   const valid = form.name.trim().length >= 2 && form.username.trim().length >= 3 && form.email.trim() && form.phone.trim().length >= 7 && Number(form.age) >= 1 && Number(form.age) <= 130 && form.password.length >= 8 && form.password.length <= 128 && form.password === form.confirmPassword;
 
