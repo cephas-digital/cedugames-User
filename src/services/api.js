@@ -15,6 +15,17 @@ export const ACCOUNT_KEY = "cedugames_household_account";
 export const ACTIVE_PROFILE_KEY = "cedugames_active_profile_id";
 const SELECTIONS_KEY = "cedugames_learning_selections";
 const WALLETS_KEY = "cedugames_wallet_states";
+const CLIENT_SESSION_KEY = "cedugames_client_session_id";
+function getClientSessionId() {
+  let id = sessionStorage.getItem(CLIENT_SESSION_KEY);
+  if (!id) {
+    id = typeof crypto !== "undefined" && crypto.randomUUID
+      ? crypto.randomUUID()
+      : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); });
+    sessionStorage.setItem(CLIENT_SESSION_KEY, id);
+  }
+  return id;
+}
 let expiryTimer;
 const MAX_TIMEOUT_MS = 2_147_000_000;
 const OFFLINE_MESSAGE = "No internet connection. Please check your connection and try again.";
@@ -73,7 +84,7 @@ export async function apiRequest(path, options = {}) {
 
   try {
     const activeProfileId = accountContext ? currentAccountId() : sessionStorage.getItem(ACTIVE_PROFILE_KEY) || localStorage.getItem(ACTIVE_PROFILE_KEY);
-    const response = await fetch(`${API_URL}${path}`, { ...requestOptions, signal: controller.signal, headers: { ...(!isFormData ? { "Content-Type": "application/json" } : {}), ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(token && activeProfileId ? { "X-Player-Profile-Id": activeProfileId } : {}), ...options.headers } });
+    const response = await fetch(`${API_URL}${path}`, { ...requestOptions, signal: controller.signal, headers: { "X-Client-Session-Id": getClientSessionId(), ...(!isFormData ? { "Content-Type": "application/json" } : {}), ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(token && activeProfileId ? { "X-Player-Profile-Id": activeProfileId } : {}), ...options.headers } });
     const data = await response.json().catch(() => ({}));
     // Any unauthorized response means the bearer session is no longer usable
     // (expired, revoked, or invalid). Clear it immediately and return to login.
